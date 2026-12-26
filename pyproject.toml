@@ -48,7 +48,7 @@ classifiers = [
 ]
 
 [project.urls]
-Preview = "https://uno-takashi.github.io/django-beercss-admin/"
+Preview = "https://django-beercss-admin.u-not.app/"
 Documentation = "https://github.com/Uno-Takashi/django-beercss-admin/tree/main/docs"
 Changelog = "https://github.com/Uno-Takashi/django-beercss-admin/blob/main/CHANGELOG.md"
 Source = "https://github.com/Uno-Takashi/django-beercss-admin"
