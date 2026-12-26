@@ -71,22 +71,30 @@ def build_theme(
 ) -> Theme:
     """Combine the settings. Names win over `colors`, and single tokens over everything."""
     given = {**(colors or {}), **({"primary": accent} if accent else {}), **({"base": base} if base else {})}
-    seeds = [seed(given[part]) if given.get(part) else None for part in _PARTS]
-    computed = scheme(*seeds)
-    light, dark = dict(computed.light), dict(computed.dark)
+    computed = scheme(*(seed(given[part]) if given.get(part) else None for part in _PARTS))
+    single = tokens or {}
+    return Theme(
+        light={**computed.light, **_clean_tokens(single.get("light"))},
+        dark={**computed.dark, **_clean_tokens(single.get("dark"))},
+        radius=None if radius is None else _clean_length(radius),
+    )
 
-    for mode, target in (("light", light), ("dark", dark)):
-        for name, value in ((tokens or {}).get(mode) or {}).items():
-            token = name.removeprefix("--")
-            if not _TOKEN.match(token):
-                raise ThemeError(f"{name!r} is not a token name.")
-            target[token] = css_color(value)
 
-    if radius is not None:
-        radius = str(radius).strip()
-        if not _LENGTH.match(radius):
-            raise ThemeError(f"BORDER_RADIUS must be a length such as '0.5rem', not {radius!r}.")
-    return Theme(light, dark, radius)
+def _clean_tokens(tokens: Mapping[str, object] | None) -> dict[str, str]:
+    clean = {}
+    for name, value in (tokens or {}).items():
+        token = name.removeprefix("--")
+        if not _TOKEN.match(token):
+            raise ThemeError(f"{name!r} is not a token name.")
+        clean[token] = css_color(value)
+    return clean
+
+
+def _clean_length(value: object) -> str:
+    length = str(value).strip()
+    if not _LENGTH.match(length):
+        raise ThemeError(f"BORDER_RADIUS must be a length such as '0.5rem', not {length!r}.")
+    return length
 
 
 def render_css(theme: Theme) -> str:
