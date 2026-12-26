@@ -1,0 +1,26 @@
+/* Beer CSS's reset is made for pages that use nothing but Beer CSS. Django, its scripts and other apps write ordinary
+   HTML, so here the reset becomes a little more ordinary. Beer CSS's elements come later and are not affected. */
+
+/* Links in a text break over lines. */
+a {
+  display: inline;
+}
+/* Beer CSS turns a `div` with a field in it into a line. */
+div:not([class]):not(:has(> menu, > .tooltip)) {
+  display: block;
+}
+/* The corners of a box are not those of everything in it. */
+:where(section, header, footer, form, fieldset, div, ul, ol, li, p, details, summary, span, a, table) {
+  border-radius: 0;
+}
+/* The space between blocks. The parts of the admin have their own; Beer CSS's is for the content of a project. */
+:where(#container, dialog, [popover]) *:not(.contents *) {
+  margin-block-start: 0;
+}
+label {
+  font-size: 0.875rem;
+}
+label,
+i {
+  user-select: auto;
+}

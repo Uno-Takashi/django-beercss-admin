@@ -1,0 +1,119 @@
+/* Names that the theme uses for Beer CSS's colours, and the few that Beer CSS does not have. */
+:root {
+  color-scheme: light dark;
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container-low);
+  --card-foreground: var(--on-surface);
+  --muted: var(--surface-container-high);
+  --muted-foreground: var(--on-surface-variant);
+  --faint: var(--surface-container);
+  --accent: color-mix(in srgb, var(--on-surface) 8%, transparent);
+  --border: var(--outline-variant);
+  --input: var(--outline);
+  --ring: var(--primary);
+  --primary-foreground: var(--on-primary);
+
+  /* Colours that say something, each in the four roles that Material gives a colour. */
+  --danger: var(--error);
+  --on-danger: var(--on-error);
+  --danger-container: var(--error-container);
+  --on-danger-container: var(--on-error-container);
+  --success: light-dark(#146c2e, #6dd58c);
+  --on-success: light-dark(#fff, #0a3818);
+  --success-container: light-dark(#c4eed0, #0f5223);
+  --on-success-container: light-dark(#072711, #c4eed0);
+  --warning: light-dark(#7a5900, #fabd30);
+  --on-warning: light-dark(#fff, #402d00);
+  --warning-container: light-dark(#ffdf9e, #5c4200);
+  --on-warning-container: light-dark(#261900, #ffdf9e);
+  --info: light-dark(#0b57d0, #a8c7fa);
+  --on-info: light-dark(#fff, #062e6f);
+  --info-container: light-dark(#d3e3fd, #0842a0);
+  --on-info-container: light-dark(#041e49, #d3e3fd);
+
+  /* Series of charts. Checked for colour blindness between neighbours, and against the light and the dark card. */
+  --chart-1: light-dark(#257de0, #338ced);
+  --chart-2: light-dark(#f47230, #e76624);
+  --chart-3: light-dark(#00b894, #00a888);
+  --chart-4: light-dark(#f2a600, #d28e05);
+  --chart-5: light-dark(#ee7fac, #e24d8b);
+  --chart-6: light-dark(#008a17, #0aac23);
+  --chart-7: light-dark(#6a4ce2, #9887ef);
+  --chart-8: light-dark(#ec4647, #eb6263);
+  /* Of areas that show a state. The colours for text are too dark for them. */
+  --state-success: #0aac23;
+  --state-warning: #fbb315;
+  --state-danger: #dc2626;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --radius-small: 0.25rem;
+  --radius-medium: 0.5rem;
+  --radius-large: 0.75rem;
+  --radius-full: 9999px;
+
+  --text-3: 1.5rem;
+  --text-5: 1.125rem;
+  --text-6: 1rem;
+  --text-7: 0.875rem;
+  --text-8: 0.75rem;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 500;
+
+  --shadow-small: none;
+  --shadow-medium: var(--elevate2);
+  --transition: var(--speed3) cubic-bezier(0.2, 0, 0, 1);
+  --transition-fast: var(--speed2);
+
+  --header-height: 4rem;
+  --sidebar-width: 17rem;
+  --control-height: 2.75rem;
+}
+/* `light dark` follows the system. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+[data-variant="success"] {
+  --tone: var(--success);
+  --on-tone: var(--on-success);
+  --tone-container: var(--success-container);
+  --on-tone-container: var(--on-success-container);
+}
+[data-variant="warning"] {
+  --tone: var(--warning);
+  --on-tone: var(--on-warning);
+  --tone-container: var(--warning-container);
+  --on-tone-container: var(--on-warning-container);
+}
+[data-variant="info"] {
+  --tone: var(--info);
+  --on-tone: var(--on-info);
+  --tone-container: var(--info-container);
+  --on-tone-container: var(--on-info-container);
+}
+[data-variant="danger"] {
+  --tone: var(--danger);
+  --on-tone: var(--on-danger);
+  --tone-container: var(--danger-container);
+  --on-tone-container: var(--on-danger-container);
+}
+
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/material-symbols-outlined.woff2") format("woff2");
+}
