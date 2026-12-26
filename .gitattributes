@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# Built by frontend/build.mjs.
+src/beercss_admin/static/beercss_admin/css/*.css linguist-generated
+src/beercss_admin/static/beercss_admin/js/*.min.js linguist-generated -diff
+src/beercss_admin/static/beercss_admin/fonts/*.woff2 binary
+src/beercss_admin/data/symbols.json linguist-generated -diff
+src/beercss_admin/domain/_palettes.py linguist-generated
+frontend/package-lock.json linguist-generated
+uv.lock linguist-generated
