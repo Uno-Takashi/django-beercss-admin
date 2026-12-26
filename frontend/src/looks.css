@@ -1,0 +1,347 @@
+/* What Beer CSS leaves open: colours of buttons, labels, messages, menus of the Popover API, folding parts, dialogs. */
+
+.sr-only,
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.flips:dir(rtl) {
+  transform: scaleX(-1);
+}
+:root:not(.dark) .dark-only,
+:root.dark .light-only {
+  display: none;
+}
+.danger {
+  color: var(--danger);
+}
+.quiet {
+  color: var(--muted-foreground);
+  font-size: var(--text-8);
+}
+[hidden] {
+  display: none !important;
+}
+:where(#container, dialog, [popover]) {
+  i:not(.tiny, .small, .medium, .large, .extra) {
+    --_size: 1.25rem;
+    flex-shrink: 0;
+  }
+  /* Links in a text. What looks like something else has a class or a place of its own. */
+  a:where(:not([class], nav *, .tabs *, .row *, .list *, [role])) {
+    color: var(--primary);
+  }
+  a:where(:focus-visible) {
+    border-radius: var(--radius-small);
+    outline-offset: 2px;
+  }
+  /* Headings in the parts of the admin. In the content of a project they have Beer CSS's sizes. */
+  :where(h1, h2, h3, h4, h5, h6):where(:not(.contents *)) {
+    font-size: var(--text-6);
+    font-weight: var(--font-medium);
+    line-height: 1.5;
+  }
+}
+
+/* Beer CSS lays the list of a `nav` over the whole bar. */
+nav > :is(ol, ul) {
+  position: static;
+
+  > li {
+    flex: none;
+    inline-size: auto;
+    block-size: auto;
+  }
+}
+
+/* Buttons */
+:is(button, .button) {
+  white-space: nowrap;
+
+  > i {
+    --_size: 1.125rem !important;
+  }
+  &.circle > i {
+    --_size: 1.25rem !important;
+  }
+}
+:is(button, .button, input[type="submit"]):is(
+    [data-variant="success"],
+    [data-variant="warning"],
+    [data-variant="info"],
+    [data-variant="danger"]
+  ):not([role]) {
+  color: var(--on-tone);
+  background-color: var(--tone);
+}
+:is(button, .button).link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background-color: transparent;
+}
+:is(button, .button).transparent.circle {
+  color: var(--muted-foreground) !important;
+}
+/* Buttons that do not look like one. Beer CSS gives every `button` a height and a colour. */
+.fold,
+.drag-handle,
+.datetimeshortcuts button,
+.selector-chooseall,
+.selector-clearall,
+[role="menuitem"],
+[role="option"],
+[role="tab"] {
+  box-sizing: border-box;
+  block-size: auto;
+  color: inherit;
+  background-color: transparent;
+
+  &::after {
+    content: none;
+  }
+}
+
+/* Labels. Beer CSS's `.badge` is the small number on top of an icon. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: 1.5rem;
+  padding-inline: var(--space-2);
+  font-size: var(--text-8);
+  font-weight: var(--font-medium);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--on-tone-container, var(--on-surface-variant));
+  background-color: var(--tone-container, var(--surface-container-highest));
+  border-radius: var(--radius-medium);
+
+  &[data-variant="primary"] {
+    color: var(--on-primary);
+    background-color: var(--primary);
+  }
+  &[data-variant="outline"] {
+    background-color: transparent;
+    border: 1px solid var(--outline-variant);
+  }
+}
+
+.avatar {
+  --_size: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  overflow: hidden;
+  font-size: var(--text-7);
+  font-weight: var(--font-medium);
+  color: var(--on-primary-container);
+  background-color: var(--primary-container);
+  border-radius: 50%;
+
+  > img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+[role="alert"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-7);
+  color: var(--on-tone-container, var(--on-surface));
+  background-color: var(--tone-container, var(--surface-container-high));
+  border-radius: var(--radius-large);
+
+  > strong {
+    flex: 1;
+    min-inline-size: 0;
+    font-weight: var(--font-medium);
+    overflow-wrap: anywhere;
+  }
+  > section {
+    flex-basis: 100%;
+  }
+  a:not([class]) {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+kbd {
+  padding: 0 var(--space-1);
+  font-family: inherit;
+  font-size: var(--text-8);
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+
+/* Menus. Their items are buttons or links. */
+.dropdown {
+  display: inline-block;
+
+  > [popover] {
+    position: fixed;
+    inset: auto;
+    max-block-size: min(24rem, 70dvh);
+    max-inline-size: min(24rem, calc(100vw - 1rem));
+    min-inline-size: 11rem;
+    margin: var(--space-1) 0;
+    padding: var(--space-1);
+    overflow-y: auto;
+    font-size: var(--text-7);
+    text-align: start;
+    white-space: normal;
+    color: var(--on-surface);
+    background-color: var(--surface-container);
+    border-radius: 1rem;
+    box-shadow: var(--elevate2);
+
+    &:not(:popover-open) {
+      display: none;
+    }
+  }
+}
+[role="menuitem"] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-7);
+  font-weight: var(--font-normal);
+  text-align: start;
+  white-space: normal;
+  color: var(--on-surface);
+  border-radius: var(--radius-large);
+
+  > i {
+    --_size: 1.25rem !important;
+
+    &:not(.chosen) {
+      color: var(--muted-foreground);
+    }
+  }
+  &:is(:hover, :focus) {
+    background-color: var(--accent);
+  }
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+  &[data-variant="danger"],
+  &[data-variant="danger"] > i {
+    color: var(--danger);
+  }
+  > .chosen {
+    margin-inline-start: auto;
+    visibility: hidden;
+  }
+  &[aria-current="true"] {
+    color: var(--on-secondary-container);
+    background-color: var(--secondary-container);
+
+    > .chosen {
+      visibility: visible;
+    }
+  }
+}
+
+/* What folds shows it with an arrow. */
+summary:where(#container *, dialog *):where(:not(.contents *, .none)) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+
+  &::after {
+    content: "expand_more" / "";
+    flex-shrink: 0;
+    inline-size: 1.25rem;
+    overflow: hidden;
+    font: 400 1.25rem/1 var(--font-icon);
+    font-feature-settings: "liga";
+    white-space: nowrap;
+    direction: ltr;
+    color: var(--muted-foreground);
+    transition: rotate var(--transition-fast);
+  }
+}
+details[open] > summary::after {
+  rotate: 180deg;
+}
+details:where(#container *, dialog *)::details-content {
+  transition: none;
+}
+
+/* Dialogs that open with `showModal()` */
+dialog:modal::backdrop {
+  visibility: visible;
+  background-color: var(--overlay);
+  opacity: 1;
+}
+:is(#command, #action-dialog, .sheet, .calendarbox, .clockbox) {
+  &:not([open], div) {
+    display: none;
+  }
+}
+#action-dialog {
+  inset: 0;
+  inline-size: min(100% - 2rem, 32rem);
+  block-size: fit-content;
+  max-block-size: 85dvh;
+  margin: auto;
+  transform: none;
+
+  > header {
+    margin-block-end: var(--space-4);
+
+    > h2 {
+      font-size: var(--text-3);
+      font-weight: var(--font-normal);
+    }
+    > p {
+      margin: 0;
+      color: var(--muted-foreground);
+    }
+  }
+  > footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-block-start: var(--space-6);
+  }
+  &[aria-busy="true"] > footer {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+:where(.card, dialog, article, .filter-panel, #changelist-filter) > :where(header, footer) {
+  min-block-size: 0;
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

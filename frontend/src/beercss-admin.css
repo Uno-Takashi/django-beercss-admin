@@ -1,0 +1,18 @@
+/* The whole stylesheet: Beer CSS from its sources, then the theme in a layer of its own. A project's stylesheet, which
+   is in no layer, wins over both. The build puts the parts of Beer CSS into two layers, in Beer CSS's own order. Between
+   its reset and its elements there is a place to correct the reset. */
+@layer beercss.settings, beercss.adapt, beercss.rest, admin;
+
+@import "../node_modules/beercss/src/cdn/beer.css" layer(beercss);
+@import "./adapt.css" layer(beercss.adapt);
+@import "./tokens.css" layer(admin);
+@import "./controls.css" layer(admin);
+@import "./looks.css" layer(admin);
+@import "./frame.css" layer(admin);
+@import "./lists.css" layer(admin);
+@import "./forms.css" layer(admin);
+@import "./widgets.css" layer(admin);
+@import "./pages.css" layer(admin);
+@import "./components.css" layer(admin);
+@import "./bridge.css" layer(admin);
+@import "./select2.css";
