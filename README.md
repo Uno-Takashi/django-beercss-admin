@@ -1,14 +1,13 @@
 # django-beercss-admin
 
 [![CI](https://github.com/Uno-Takashi/django-beercss-admin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Uno-Takashi/django-beercss-admin/actions/workflows/ci.yml?query=branch%3Amain)
+[![PyPI](https://img.shields.io/pypi/v/django-beercss-admin)](https://pypi.org/project/django-beercss-admin/)
 [![Coverage](https://img.shields.io/endpoint?url=https://django-beercss-admin.u-not.app/coverage/badge.json)](https://django-beercss-admin.u-not.app/coverage/)
 
 A theme for the Django admin, built on [Beer CSS](https://www.beercss.com/), a stylesheet for Material Design 3.
 With options for lists, filters, forms, actions and dashboards.
 
 **Works in Chrome, Firefox and Safari.** The browser tests run in the engines of all three.
-
-**Not released yet.** Install it from this repository, see below.
 
 ![A list with labels, row actions and a menu](docs/images/list.png)
 
@@ -31,7 +30,7 @@ languages, light and dark. Saving and running actions need a server, so they do 
 ## Installation
 
 ```bash
-pip install git+https://github.com/Uno-Takashi/django-beercss-admin
+pip install django-beercss-admin
 ```
 
 Put it **before** `django.contrib.admin`:
