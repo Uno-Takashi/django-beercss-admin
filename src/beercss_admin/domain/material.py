@@ -17,8 +17,9 @@ Channels = tuple[float, float, float]
 
 _HEX = re.compile(r"#([0-9a-f]{3}|[0-9a-f]{6})\Z", re.IGNORECASE)
 _RGB = re.compile(r"(?:rgb\(\s*)?(\d{1,3})[ ,]+(\d{1,3})[ ,]+(\d{1,3})\s*\)?\Z")
-_HSL = re.compile(r"hsl\(\s*(\d*\.?\d+)(?:deg)?[\s,]+(\d*\.?\d+)%[\s,]+(\d*\.?\d+)%\s*\)\Z")
-_OKLCH = re.compile(r"oklch\(\s*([\d.]+)(%?)\s+([\d.]+)(%?)\s+([\d.]+)(?:deg)?\s*\)\Z")
+NUMBER = r"(?:\d+(?:\.\d+)?|\.\d+)"
+_HSL = re.compile(rf"hsl\(\s*({NUMBER})(?:deg)?[\s,]+({NUMBER})%[\s,]+({NUMBER})%\s*\)\Z")
+_OKLCH = re.compile(rf"oklch\(\s*({NUMBER})(%?)\s+({NUMBER})(%?)\s+({NUMBER})(?:deg)?\s*\)\Z")
 
 # Token: palette, tone in the light scheme, tone in the dark one
 _ROLES = {

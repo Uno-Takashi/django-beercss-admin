@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 from ._palettes import PALETTES
 from .errors import ThemeError
-from .material import Colour, colour, scheme
+from .material import NUMBER, Colour, colour, scheme
 
 _TOKEN = re.compile(r"[a-z][a-z0-9-]*\Z")
 _FUNCTION_COLOR = re.compile(
@@ -17,11 +17,11 @@ _HEX_COLOR = re.compile(r"#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\Z", re.IGNO
 _CHANNELS = re.compile(r"\d{1,3}[\s,]+\d{1,3}[\s,]+\d{1,3}\Z")
 _REFERENCE = re.compile(r"var\(--[a-z0-9-]+\)\Z", re.IGNORECASE)
 _NAME = re.compile(r"[a-z]+\Z", re.IGNORECASE)
-_LENGTH = re.compile(r"(?:0|\d*\.?\d+(?:px|rem|em))\Z")
+_LENGTH = re.compile(rf"(?:0|{NUMBER}(?:px|rem|em))\Z")
 
 # The steps of a scale that say best which colour it is
 _STEPS = ("600", "500", "700", "400")
-_PARTS = ("primary", "secondary", "tertiary", "base")
+PARTS = ("primary", "secondary", "tertiary", "base")
 
 
 @dataclass(frozen=True, slots=True)
@@ -71,7 +71,7 @@ def build_theme(
 ) -> Theme:
     """Combine the settings. Names win over `colors`, and single tokens over everything."""
     given = {**(colors or {}), **({"primary": accent} if accent else {}), **({"base": base} if base else {})}
-    computed = scheme(*(seed(given[part]) if given.get(part) else None for part in _PARTS))
+    computed = scheme(*(seed(given[part]) if given.get(part) else None for part in PARTS))
     single = tokens or {}
     return Theme(
         light={**computed.light, **_clean_tokens(single.get("light"))},
@@ -81,6 +81,8 @@ def build_theme(
 
 
 def _clean_tokens(tokens: Mapping[str, object] | None) -> dict[str, str]:
+    if not isinstance(tokens or {}, Mapping):
+        raise ThemeError(f"TOKENS needs a dictionary for each mode, not {tokens!r}.")
     clean = {}
     for name, value in (tokens or {}).items():
         token = name.removeprefix("--")
