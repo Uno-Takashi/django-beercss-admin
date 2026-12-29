@@ -49,6 +49,17 @@
     line-height: 1.5;
   }
 }
+@media (width <= 30rem) {
+  /* The name of a model may be longer than a phone is wide. */
+  :is(.object-tools, .submit-row, dialog footer) :is(button, .button, input[type="submit"]),
+  .button.addlink {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  dialog footer {
+    flex-wrap: wrap;
+  }
+}
 
 /* Beer CSS lays the list of a `nav` over the whole bar. */
 nav > :is(ol, ul) {
@@ -168,7 +179,7 @@ nav > :is(ol, ul) {
 
   > strong {
     flex: 1;
-    min-inline-size: 0;
+    min-inline-size: 1px; /* With 0 it would share its line with the section. */
     font-weight: var(--font-medium);
     overflow-wrap: anywhere;
   }
@@ -196,7 +207,7 @@ kbd {
 
   > [popover] {
     position: fixed;
-    inset: auto;
+    inset: 0 auto auto 0;
     max-block-size: min(24rem, 70dvh);
     max-inline-size: min(24rem, calc(100vw - 1rem));
     min-inline-size: 11rem;
