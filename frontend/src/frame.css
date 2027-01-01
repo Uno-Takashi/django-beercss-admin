@@ -600,7 +600,7 @@ nav[aria-label]:has(> .breadcrumbs) {
   }
 }
 .narrow-only {
-  @media (width >= 80rem) {
+  @media (width >= 80rem), (scripting: none) {
     display: none !important;
   }
 }
