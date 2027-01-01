@@ -12,6 +12,10 @@
       align-items: start;
     }
   }
+  /* A project can fill the template block `filters` with something else. That stays below the list. */
+  &:not(:has(#changelist-filter-sheet)) #changelist-filter-button {
+    display: none;
+  }
 }
 .changelist-main {
   display: flex;
@@ -344,6 +348,7 @@
 
 /* Filters, in a sheet or beside the list */
 .filter-panel {
+  position: relative;
   padding: var(--space-4);
   font-size: var(--text-7);
   color: var(--card-foreground);
@@ -352,6 +357,11 @@
   border-radius: var(--radius-large);
   box-shadow: var(--shadow-small);
 
+  @media (width < 80rem) and (scripting: enabled) {
+    &:has(~ #changelist-filter-sheet) {
+      display: none;
+    }
+  }
   h2 {
     margin: 0 0 var(--space-2);
     font-size: var(--text-6);
@@ -359,7 +369,6 @@
 }
 #changelist-filter {
   display: block;
-  scroll-margin-block-start: 3rem;
 }
 #changelist-filter-extra-actions {
   display: flex;
@@ -369,17 +378,21 @@
   padding-block-start: var(--space-3);
   border-block-start: 1px solid var(--border);
 }
+#changelist-filter-results {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 0;
+  overflow: visible;
+}
 dialog.sheet {
-  inset-block: 0;
-  inset-inline: auto 0;
-  inline-size: min(100%, 24rem);
-  block-size: 100dvh;
+  inset-block: var(--space-4) auto;
+  inset-inline: auto var(--space-4);
+  inline-size: min(100% - 2rem, 20rem);
+  block-size: calc(100dvh - 2rem);
   max-block-size: none;
   padding: 0;
   background-color: var(--surface-container-low);
-  border-radius: 0;
-  border-start-start-radius: 1rem;
-  border-end-start-radius: 1rem;
+  border-radius: 1rem;
   transform: none;
 
   &[open] {
@@ -399,12 +412,6 @@ dialog.sheet {
     justify-content: flex-start;
     margin: 0;
     padding: var(--space-4);
-  }
-  > #changelist-filter-results {
-    position: absolute;
-    inset: 0 0 auto;
-    padding: 0;
-    overflow: visible;
   }
   > [command="close"] {
     position: absolute;
